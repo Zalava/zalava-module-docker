@@ -35,7 +35,9 @@ user data, local configuration, generated browser output, or build products.
 
 ## Verification and delivery
 
-Run `GRADLE_USER_HOME=/tmp/gradle-home ./gradlew check` before review or release.
+Run `./gradlew check` before review or release using Gradle's default user home
+(`~/.gradle`), respecting an explicit `GRADLE_USER_HOME`. Do not force a
+temporary or per-checkout Gradle user home.
 `check` must enforce Spotless 7.2.1 / google-java-format 1.36.1 and JaCoCo
 minimums of 90% line coverage and 74% branch coverage, matching the Zalava host.
 Do not lower thresholds or exclude uncovered production classes to pass.
